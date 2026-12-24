@@ -11,6 +11,7 @@ type SavedContextValue = {
   saved: Podcast[];
   isSaved(id: number): boolean;
   toggleSaved(podcast: Podcast): void;
+  clearSaved(): void;
 };
 
 // null until a SavedProvider supplies the real value
@@ -54,8 +55,13 @@ export function SavedProvider({ children }: { children: ReactNode }) {
     });
   }
 
+  function clearSaved() {
+    setSaved([]);
+    AsyncStorage.removeItem(STORAGE_KEY);
+  }
+
   return (
-    <SavedContext.Provider value={{ saved, isSaved, toggleSaved }}>
+    <SavedContext.Provider value={{ saved, isSaved, toggleSaved, clearSaved }}>
       {children}
     </SavedContext.Provider>
   );

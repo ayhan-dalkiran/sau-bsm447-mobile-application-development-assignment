@@ -1,7 +1,7 @@
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { CompositeScreenProps } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { FlatList, Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Button, FlatList, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useSaved } from '../context/SavedContext';
 import type { RootStackParamList, TabParamList } from '../navigation/types';
@@ -14,7 +14,7 @@ type Props = CompositeScreenProps<
 >;
 
 export default function SavedScreen({ navigation }: Props) {
-  const { saved } = useSaved();
+  const { saved, clearSaved } = useSaved();
 
   if (saved.length === 0) {
     return (
@@ -25,26 +25,36 @@ export default function SavedScreen({ navigation }: Props) {
   }
 
   return (
-    <FlatList
-      data={saved}
-      keyExtractor={(item) => String(item.collectionId)}
-      renderItem={({ item }) => (
-        <Pressable
-          style={styles.row}
-          onPress={() => navigation.navigate('Detay', { podcast: item })}
-        >
-          {item.artworkUrl100 ? (
-            <Image source={{ uri: item.artworkUrl100 }} style={styles.artwork} />
-          ) : (
-            <View style={[styles.artwork, styles.placeholder]} />
-          )}
-          <View style={styles.texts}>
-            <Text style={styles.title}>{item.collectionName}</Text>
-            <Text style={styles.artist}>{item.artistName}</Text>
-          </View>
-        </Pressable>
-      )}
-    />
+    <View style={{flex: 1}}>
+      <Button title='Hepsini Sil' onPress={() => {
+        Alert.alert("Uyarı!", "Tüm kaydedilenler silinecek. Emin misiniz?",
+          [
+            {text: "İptal"},
+            {text: "Sil", onPress:() => clearSaved()},
+          ]
+        )
+      }} />
+      <FlatList
+        data={saved}
+        keyExtractor={(item) => String(item.collectionId)}
+        renderItem={({ item }) => (
+          <Pressable
+            style={styles.row}
+            onPress={() => navigation.navigate('Detay', { podcast: item })}
+          >
+            {item.artworkUrl100 ? (
+              <Image source={{ uri: item.artworkUrl100 }} style={styles.artwork} />
+            ) : (
+              <View style={[styles.artwork, styles.placeholder]} />
+            )}
+            <View style={styles.texts}>
+              <Text style={styles.title}>{item.collectionName}</Text>
+              <Text style={styles.artist}>{item.artistName}</Text>
+            </View>
+          </Pressable>
+        )}
+      />
+    </ View>
   );
 }
 
