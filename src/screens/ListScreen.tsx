@@ -141,6 +141,7 @@ export default function ListScreen({ navigation }: Props) {
           </Pressable>
         ))}
       </ScrollView>
+      <Text>Toplam {filtered.length} kayıt</Text>
       <FlatList
         // slice() returns a new array with the first visibleCount items; filtered stays whole
         data={filtered.slice(0, visibleCount)}
