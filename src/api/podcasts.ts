@@ -1,7 +1,7 @@
 import type { Podcast } from '../navigation/types';
 
 export const PODCASTS_URL =
-  'https://itunes.apple.com/search?limit=25&term=science&entity=podcast';
+  'https://itunes.apple.com/search?limit=50&term=history&entity=audiobook';
 
 // Downloads the podcast list from the iTunes Search API
 export async function fetchPodcasts(): Promise<Podcast[]> {
