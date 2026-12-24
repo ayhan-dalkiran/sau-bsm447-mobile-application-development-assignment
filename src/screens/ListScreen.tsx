@@ -153,7 +153,9 @@ export default function ListScreen({ navigation }: Props) {
             {item.artworkUrl100 ? (
               <Image source={{ uri: item.artworkUrl100 }} style={styles.artwork} />
             ) : (
-              <View style={[styles.artwork, styles.placeholder]} />
+              <View style={[styles.artwork, styles.placeholder]}>
+                <Text style={styles.initial}>{item.collectionName[0]}</Text>
+              </View>
             )}
             <View style={styles.texts}>
               <Text style={styles.title}>{item.collectionName}</Text>
@@ -225,14 +227,17 @@ const styles = StyleSheet.create({
     padding: 12,
     borderBottomWidth: 1,
     borderBottomColor: '#ddd',
+    boxShadow: "8px 8px 4px 0px #666666",
   },
   artwork: {
     width: 56,
     height: 56,
-    borderRadius: 6,
+    borderRadius: 999,
   },
   placeholder: {
     backgroundColor: '#ccc',
+    alignItems: "center",
+    justifyContent: "center",
   },
   texts: {
     flex: 1, // take the remaining width so long names wrap
@@ -250,4 +255,9 @@ const styles = StyleSheet.create({
   footer: {
     padding: 12,
   },
+  initial: {
+    fontSize: 24,
+    fontWeight: "bold",
+    color: "white",
+  }
 });
