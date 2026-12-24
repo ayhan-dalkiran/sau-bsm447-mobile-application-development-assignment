@@ -48,6 +48,10 @@ export default function DetailScreen({ route }: Props) {
         <Ionicons name="time-outline" size={18} color={GREY} />
         <Text style={styles.rowText}>Son bölüm: {timeAgo(podcast.releaseDate)}</Text>
       </View>
+      <View style={styles.row}>
+        <Ionicons name="language" size={18} color={GREY} />
+        <Text style={styles.rowText}>Ülke: {podcast.country}</Text>
+      </View>
 
       {/* Button can't show an icon, so these are Pressables styled as buttons.
           The style function makes a pressed button slightly see-through as feedback. */}

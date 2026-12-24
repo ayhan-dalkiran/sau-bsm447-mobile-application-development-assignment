@@ -10,6 +10,7 @@ export type Podcast = {
   trackCount: number;
   releaseDate: string;
   collectionViewUrl: string;
+  country: string;
 };
 
 // Screens in the bottom tab navigator (no params)
