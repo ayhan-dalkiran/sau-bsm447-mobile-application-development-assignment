@@ -5,6 +5,7 @@ import { Alert, Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } 
 import { useSaved } from '../context/SavedContext';
 import type { RootStackParamList } from '../navigation/types';
 import { timeAgo } from '../utils/timeAgo';
+import { useState } from 'react';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Detay'>;
 
@@ -17,6 +18,7 @@ export default function DetailScreen({ route }: Props) {
   const { podcast } = route.params;
   const { isSaved, toggleSaved } = useSaved();
   const saved = isSaved(podcast.collectionId);
+  const [ likes, setLikes ] = useState<number>(0);
 
   // The 100x100 image is blurry when enlarged, so ask the API for the 600x600 version
   const artworkUrl = podcast.artworkUrl100.replace('100x100bb', '600x600bb');
@@ -67,6 +69,13 @@ export default function DetailScreen({ route }: Props) {
       >
         <Ionicons name={saved ? 'bookmark' : 'bookmark-outline'} size={20} color="white" />
         <Text style={styles.buttonText}>{saved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}</Text>
+      </Pressable>
+      <Pressable
+        accessibilityRole='button'
+        style={({ pressed }) => [styles.button, pressed && styles.pressed]}
+        onPress={() => setLikes(likes + 1)}>
+          <Ionicons name="heart" size={20} color="white"/>
+          <Text style={styles.buttonText}>{likes} beğeni</Text>
       </Pressable>
     </ScrollView>
   );
