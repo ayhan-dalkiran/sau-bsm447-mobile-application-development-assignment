@@ -69,7 +69,7 @@ export default function RootNavigator() {
         name="Detay"
         component={DetailScreen}
         // A function of route, so the header shows the selected podcast's name
-        options={({ route }) => ({ title: route.params.podcast.collectionName })}
+        options={({ route }) => ({ title: route.params.podcast.artistName })}
       />
     </Stack.Navigator>
   );

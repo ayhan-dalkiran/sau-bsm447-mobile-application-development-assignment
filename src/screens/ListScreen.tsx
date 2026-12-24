@@ -148,7 +148,7 @@ export default function ListScreen({ navigation }: Props) {
         renderItem={({ item }) => (
           <Pressable
             style={styles.row}
-            onPress={() => navigation.navigate('Detay', { podcast: item })}
+            onPress={() => navigation.navigate("Detay", { podcast: item })}
           >
             {item.artworkUrl100 ? (
               <Image source={{ uri: item.artworkUrl100 }} style={styles.artwork} />
