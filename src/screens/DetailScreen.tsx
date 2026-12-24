@@ -5,6 +5,7 @@ import { Alert, Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } 
 import { useSaved } from '../context/SavedContext';
 import type { RootStackParamList } from '../navigation/types';
 import { timeAgo } from '../utils/timeAgo';
+import { useState } from 'react';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Detay'>;
 
@@ -17,6 +18,7 @@ export default function DetailScreen({ route }: Props) {
   const { podcast } = route.params;
   const { isSaved, toggleSaved } = useSaved();
   const saved = isSaved(podcast.collectionId);
+  const [ loadMore, setLoadMore ] = useState<boolean>(false);
 
   // The 100x100 image is blurry when enlarged, so ask the API for the 600x600 version
   const artworkUrl = podcast.artworkUrl100.replace('100x100bb', '600x600bb');
@@ -48,6 +50,18 @@ export default function DetailScreen({ route }: Props) {
         <Ionicons name="time-outline" size={18} color={GREY} />
         <Text style={styles.rowText}>Son bölüm: {timeAgo(podcast.releaseDate)}</Text>
       </View>
+      <View style={styles.row}>
+        <Ionicons name="list" size={18} color={GREY} />
+        <Text style={styles.rowText} numberOfLines={loadMore ? undefined : 3}>Detay: {JSON.stringify(podcast)}</Text>
+      </View>
+      <Pressable
+        accessibilityRole="button"
+        style={({ pressed }) => [styles.button, pressed && styles.pressed]}
+        onPress={() => setLoadMore(!loadMore)}
+      >
+        <Ionicons name={loadMore ? "list" : "list-outline"} size={20} color="white" />
+        <Text style={styles.buttonText}>Devamını {loadMore ? "Gizle" : "Göster"}</Text>
+      </Pressable>
 
       {/* Button can't show an icon, so these are Pressables styled as buttons.
           The style function makes a pressed button slightly see-through as feedback. */}
