@@ -62,8 +62,8 @@ export default function ListScreen({ navigation }: Props) {
   if (loading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" />
-        <Text>Yükleniyor…</Text>
+        <ActivityIndicator size="small" />
+        <Text>Podcastlar Yükleniyor...</Text>
       </View>
     );
   }
