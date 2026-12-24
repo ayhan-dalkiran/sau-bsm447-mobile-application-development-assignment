@@ -40,6 +40,7 @@ export default function ListScreen({ navigation }: Props) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   // Chosen in Ayarlar: true = load on scroll, false = "Daha fazla" button
   const { loadOnScroll } = useSettings();
+  const [reverse, setReverse] = useState<boolean>(false);
 
   async function loadPodcasts() {
     setLoading(true);
@@ -79,7 +80,7 @@ export default function ListScreen({ navigation }: Props) {
 
   // Computed on every render from podcasts, query and selectedGenre, so it is never out of sync.
   // Plain toLowerCase(): the Turkish locale would turn "I" into "ı" and break English titles.
-  const filtered = podcasts.filter(
+  const filtered = (reverse ? [...podcasts].reverse() : podcasts).filter(
     (p) =>
       (selectedGenre === null || p.primaryGenreName === selectedGenre) &&
       p.collectionName.toLowerCase().includes(query.trim().toLowerCase())
@@ -98,6 +99,7 @@ export default function ListScreen({ navigation }: Props) {
   return (
     // The search box sits outside the FlatList so it keeps focus while typing
     <View style={styles.container}>
+      <Button title={"Sıra: " + (reverse ? "Ters" : "Düz")} onPress={() => setReverse(!reverse)} />
       <TextInput
         style={styles.search}
         placeholder="Podcast ara…"
