@@ -24,9 +24,9 @@ function TabNavigator() {
         component={ListScreen}
         options={{
           title: 'Podcast Listesi',
-          tabBarLabel: 'Liste',
+          tabBarLabel: 'Podcastlar',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="list" color={color} size={size} />
+            <Ionicons name="book" color={color} size={size} />
           ),
         }}
       />
