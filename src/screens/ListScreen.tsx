@@ -10,6 +10,7 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
   TextInput,
   View,
@@ -40,6 +41,7 @@ export default function ListScreen({ navigation }: Props) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   // Chosen in Ayarlar: true = load on scroll, false = "Daha fazla" button
   const { loadOnScroll } = useSettings();
+  const [showImages, setShowImages] = useState<boolean>(true);
 
   async function loadPodcasts() {
     setLoading(true);
@@ -98,6 +100,10 @@ export default function ListScreen({ navigation }: Props) {
   return (
     // The search box sits outside the FlatList so it keeps focus while typing
     <View style={styles.container}>
+      <View style={{flexDirection: "row", alignItems: "center"}}>
+        <Switch value={showImages} onValueChange={setShowImages} />
+        <Text>Görselleri Göster</Text>
+      </View>
       <TextInput
         style={styles.search}
         placeholder="Podcast ara…"
@@ -150,11 +156,11 @@ export default function ListScreen({ navigation }: Props) {
             style={styles.row}
             onPress={() => navigation.navigate('Detay', { podcast: item })}
           >
-            {item.artworkUrl100 ? (
+            { showImages ? (item.artworkUrl100 ? (
               <Image source={{ uri: item.artworkUrl100 }} style={styles.artwork} />
             ) : (
               <View style={[styles.artwork, styles.placeholder]} />
-            )}
+            )) : undefined}
             <View style={styles.texts}>
               <Text style={styles.title}>{item.collectionName}</Text>
               <Text style={styles.artist}>{item.artistName}</Text>
