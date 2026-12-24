@@ -223,8 +223,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     padding: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: '#ddd',
+    borderBottomWidth: 4,
+    borderBottomColor: '#DDDDDD',
   },
   artwork: {
     width: 56,
