@@ -44,7 +44,7 @@ export function SavedProvider({ children }: { children: ReactNode }) {
     // Remove it if already saved, otherwise add it to the end
     const next = isSaved(podcast.collectionId)
       ? saved.filter((p) => p.collectionId !== podcast.collectionId)
-      : [...saved, podcast];
+      : [podcast, ...saved];
     setSaved(next);
     // Written here, not in a useEffect watching saved, so the empty initial []
     // can never overwrite the stored list before loading finishes.
