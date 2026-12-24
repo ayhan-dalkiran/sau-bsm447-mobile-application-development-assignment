@@ -37,16 +37,25 @@ export default function DetailScreen({ route }: Props) {
 
       {/* Each info line is a row: icon on the left, text on the right */}
       <View style={styles.row}>
-        <Ionicons name="pricetag-outline" size={18} color={GREY} />
-        <Text style={styles.rowText}>Tür: {podcast.primaryGenreName}</Text>
+        <View style={{flexDirection: "row"}}>
+          <Ionicons name="pricetag-outline" size={18} color={GREY} />
+          <Text style={styles.rowText}>Tür:</Text>
+        </View>
+        <Text style={styles.rowText}>{podcast.primaryGenreName}</Text>
       </View>
       <View style={styles.row}>
-        <Ionicons name="list-outline" size={18} color={GREY} />
-        <Text style={styles.rowText}>Bölüm sayısı: {podcast.trackCount}</Text>
+        <View style={{flexDirection: "row"}}>
+          <Ionicons name="list-outline" size={18} color={GREY} />
+          <Text style={styles.rowText}>Bölüm sayısı:</Text>
+        </View>
+        <Text style={styles.rowText}>{podcast.trackCount}</Text>
       </View>
       <View style={styles.row}>
-        <Ionicons name="time-outline" size={18} color={GREY} />
-        <Text style={styles.rowText}>Son bölüm: {timeAgo(podcast.releaseDate)}</Text>
+        <View style={{flexDirection: "row"}}>
+          <Ionicons name="time-outline" size={18} color={GREY} />
+          <Text style={styles.rowText}>Son bölüm:</Text>
+        </View>
+        <Text style={styles.rowText}>{timeAgo(podcast.releaseDate)}</Text>
       </View>
 
       {/* Button can't show an icon, so these are Pressables styled as buttons.
@@ -98,6 +107,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row', // icon and text side by side
     alignItems: 'center', // icon vertically centred on the text
     marginBottom: 8,
+    justifyContent: "space-between",
+    alignSelf: "stretch"
   },
   rowText: {
     fontSize: 16,
