@@ -7,6 +7,7 @@ import ListScreen from '../screens/ListScreen';
 import SavedScreen from '../screens/SavedScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import type { RootStackParamList, TabParamList } from './types';
+import AboutScreen from '../screens/AboutScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<TabParamList>();
@@ -49,6 +50,17 @@ function TabNavigator() {
           tabBarLabel: 'Ayarlar',
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="settings-outline" color={color} size={size} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Hakkımda"
+        component={AboutScreen}
+        options={{
+          title: 'Hakkımda',
+          tabBarLabel: 'Hakkımda',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="information-circle-outline" color={color} size={size} />
           ),
         }}
       />

@@ -17,6 +17,7 @@ export type TabParamList = {
   Liste: undefined;
   Kaydedilenler: undefined;
   Ayarlar: undefined;
+  Hakkımda: undefined;
 };
 
 // Screens in the root stack.
