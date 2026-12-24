@@ -5,6 +5,7 @@ import { FlatList, Image, Pressable, StyleSheet, Text, View } from 'react-native
 
 import { useSaved } from '../context/SavedContext';
 import type { RootStackParamList, TabParamList } from '../navigation/types';
+import { Ionicons } from '@expo/vector-icons';
 
 // Kaydedilenler is a tab, but it also needs to open Detay in the parent stack,
 // so its props combine the tab props and the stack props (same as ListScreen).
@@ -19,6 +20,7 @@ export default function SavedScreen({ navigation }: Props) {
   if (saved.length === 0) {
     return (
       <View style={styles.center}>
+        <Ionicons name='bookmark-outline' size={48} />
         <Text>Henüz kayıt yok</Text>
       </View>
     );
