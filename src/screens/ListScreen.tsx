@@ -156,7 +156,7 @@ export default function ListScreen({ navigation }: Props) {
               <View style={[styles.artwork, styles.placeholder]} />
             )}
             <View style={styles.texts}>
-              <Text style={styles.title}>{item.collectionName}</Text>
+              <Text style={styles.title} numberOfLines={1}>{item.collectionName}</Text>
               <Text style={styles.artist}>{item.artistName}</Text>
             </View>
           </Pressable>
@@ -240,7 +240,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontWeight: 'bold',
-    fontSize: 16,
+    fontSize: 22,
   },
   artist: {
     color: 'gray',
