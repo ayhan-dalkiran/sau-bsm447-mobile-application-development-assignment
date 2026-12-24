@@ -33,13 +33,12 @@ export default function ListScreen({ navigation }: Props) {
   const [podcasts, setPodcasts] = useState<Podcast[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [query, setQuery] = useState('');
   // null means "Tümü": no genre filter
   const [selectedGenre, setSelectedGenre] = useState<string | null>(null);
   // How many rows of the filtered list are on screen
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   // Chosen in Ayarlar: true = load on scroll, false = "Daha fazla" button
-  const { loadOnScroll } = useSettings();
+  const { loadOnScroll, query, setQuery } = useSettings();
 
   async function loadPodcasts() {
     setLoading(true);

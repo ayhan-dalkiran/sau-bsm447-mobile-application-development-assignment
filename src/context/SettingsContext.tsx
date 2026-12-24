@@ -4,10 +4,13 @@ import type { ReactNode } from 'react';
 
 // The key the load mode is stored under in AsyncStorage
 const STORAGE_KEY = 'load-on-scroll';
+const Q_STORAGE_KEY = 'query';
 
 type SettingsContextValue = {
   loadOnScroll: boolean;
   setLoadOnScroll(value: boolean): void;
+  query: string;
+  setQuery(value: string): void;
 };
 
 // null until a SettingsProvider supplies the real value
@@ -17,6 +20,7 @@ const SettingsContext = createContext<SettingsContextValue | null>(null);
 export function SettingsProvider({ children }: { children: ReactNode }) {
   // false = "Daha fazla" button mode, true = load when scrolling to the end
   const [loadOnScroll, setLoadOnScrollState] = useState(false);
+  const [query, setQueryState] = useState("");
 
   // Empty dependency array: load the stored value only once, when the app starts
   useEffect(() => {
@@ -26,6 +30,16 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         // getItem returns null when the setting has never been changed
         if (value !== null) {
           setLoadOnScrollState(value === 'true');
+        }
+      } catch {
+        // Unreadable data: keep the default (button mode)
+      }
+
+      try {
+        const value = await AsyncStorage.getItem(Q_STORAGE_KEY);
+        // getItem returns null when the setting has never been changed
+        if (value !== null) {
+          setQueryState(value);
         }
       } catch {
         // Unreadable data: keep the default (button mode)
@@ -44,8 +58,18 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     });
   }
 
+  function setQuery(value: string) {
+    setQueryState(value);
+    // Written here, not in a useEffect watching loadOnScroll, so the initial false
+    // can never overwrite the stored value before loading finishes.
+    // AsyncStorage only stores strings, so the boolean is stored as 'true' or 'false'.
+    AsyncStorage.setItem(Q_STORAGE_KEY, value).catch(() => {
+      // Write failed: the switch is still correct until the app closes
+    });
+  }
+
   return (
-    <SettingsContext.Provider value={{ loadOnScroll, setLoadOnScroll }}>
+    <SettingsContext.Provider value={{ loadOnScroll, setLoadOnScroll, query, setQuery }}>
       {children}
     </SettingsContext.Provider>
   );
