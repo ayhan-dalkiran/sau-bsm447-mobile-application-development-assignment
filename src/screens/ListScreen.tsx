@@ -173,6 +173,7 @@ export default function ListScreen({ navigation }: Props) {
         // In button mode undefined means FlatList has nothing to call, so scrolling loads nothing.
         onEndReached={loadOnScroll ? loadMore : undefined}
         onEndReachedThreshold={0.2}
+        ListEmptyComponent={<Text>Sonuç Bulunamadı</Text>}
       />
     </View>
   );
