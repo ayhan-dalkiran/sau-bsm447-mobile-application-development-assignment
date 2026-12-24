@@ -40,6 +40,8 @@ export default function ListScreen({ navigation }: Props) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   // Chosen in Ayarlar: true = load on scroll, false = "Daha fazla" button
   const { loadOnScroll } = useSettings();
+  const [grid, setGrid] = useState<boolean>(false);
+  const NUM_COLUMNS = grid ? 2 : 1;
 
   async function loadPodcasts() {
     setLoading(true);
@@ -98,6 +100,7 @@ export default function ListScreen({ navigation }: Props) {
   return (
     // The search box sits outside the FlatList so it keeps focus while typing
     <View style={styles.container}>
+      <Button title={"Mod: " + (grid ? "Izgara" : "Liste")} onPress={() => setGrid(!grid)} />
       <TextInput
         style={styles.search}
         placeholder="Podcast ara…"
@@ -142,12 +145,14 @@ export default function ListScreen({ navigation }: Props) {
         ))}
       </ScrollView>
       <FlatList
+        numColumns={NUM_COLUMNS}
         // slice() returns a new array with the first visibleCount items; filtered stays whole
         data={filtered.slice(0, visibleCount)}
         keyExtractor={(item) => String(item.collectionId)}
+        key={grid ? "g" : "l"}
         renderItem={({ item }) => (
           <Pressable
-            style={styles.row}
+            style={[styles.row, {flex: 1 / NUM_COLUMNS}]}
             onPress={() => navigation.navigate('Detay', { podcast: item })}
           >
             {item.artworkUrl100 ? (
