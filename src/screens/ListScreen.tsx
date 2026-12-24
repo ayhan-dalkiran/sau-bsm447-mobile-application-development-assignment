@@ -18,6 +18,7 @@ import {
 import { fetchPodcasts } from '../api/podcasts';
 import { useSettings } from '../context/SettingsContext';
 import type { Podcast, RootStackParamList, TabParamList } from '../navigation/types';
+import { Ionicons } from '@expo/vector-icons';
 
 // Rule 6: show the list 10 records at a time
 const PAGE_SIZE = 10;
@@ -98,20 +99,29 @@ export default function ListScreen({ navigation }: Props) {
   return (
     // The search box sits outside the FlatList so it keeps focus while typing
     <View style={styles.container}>
-      <TextInput
-        style={styles.search}
-        placeholder="Podcast ara…"
-        // Fixed colours: Android would otherwise use dark-mode colours (white) on our white background
-        placeholderTextColor="gray"
-        value={query}
-        // A new search starts again from the first 10 results
-        onChangeText={(text) => {
-          setQuery(text);
-          setVisibleCount(PAGE_SIZE);
-        }}
-        autoCorrect={false}
-        autoCapitalize="none"
-      />
+      <View style={{flexDirection: "row", alignItems: "center"}}>
+        <TextInput
+          style={[styles.search, {flex: 1}]}
+          placeholder="Podcast ara…"
+          // Fixed colours: Android would otherwise use dark-mode colours (white) on our white background
+          placeholderTextColor="gray"
+          value={query}
+          // A new search starts again from the first 10 results
+          onChangeText={(text) => {
+            setQuery(text);
+            setVisibleCount(PAGE_SIZE);
+          }}
+          autoCorrect={false}
+          autoCapitalize="none"
+        />
+        <Pressable
+          onPress={() => {
+            setQuery('');
+          }}
+          >
+            <Ionicons name='close' size={24}></Ionicons>
+          </Pressable>
+      </View>
       {/* flexGrow/flexShrink: 0 keep the chip row at its natural height (ScrollView defaults both to 1) */}
       <ScrollView
         horizontal
