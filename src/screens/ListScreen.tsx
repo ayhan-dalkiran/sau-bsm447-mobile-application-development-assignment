@@ -240,11 +240,12 @@ const styles = StyleSheet.create({
   },
   title: {
     fontWeight: 'bold',
-    fontSize: 16,
+    fontSize: 24,
+    color: "#AA0000"
   },
   artist: {
     color: 'gray',
-    fontSize: 13,
+    fontSize: 10,
     marginTop: 2,
   },
   footer: {
