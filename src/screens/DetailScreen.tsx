@@ -15,8 +15,8 @@ const GREY = '#555';
 export default function DetailScreen({ route }: Props) {
   // The record comes only from route.params
   const { podcast } = route.params;
-  const { isSaved, toggleSaved } = useSaved();
-  const saved = isSaved(podcast.collectionId);
+  const { saved, isSaved, toggleSaved } = useSaved();
+  const isPodcastSaved = isSaved(podcast.collectionId);
 
   // The 100x100 image is blurry when enlarged, so ask the API for the 600x600 version
   const artworkUrl = podcast.artworkUrl100.replace('100x100bb', '600x600bb');
@@ -48,7 +48,10 @@ export default function DetailScreen({ route }: Props) {
         <Ionicons name="time-outline" size={18} color={GREY} />
         <Text style={styles.rowText}>Son bölüm: {timeAgo(podcast.releaseDate)}</Text>
       </View>
-
+      <View style={styles.row}>
+        <Ionicons name="book-outline" size={18} color={GREY} />
+        <Text style={styles.rowText}>Kaydedilme Tarihi: {isPodcastSaved ? saved.find((item) => item.collectionId == podcast.collectionId)?.savedAt ?? "Bilinmiyor" : "Yok"}</Text>
+      </View>
       {/* Button can't show an icon, so these are Pressables styled as buttons.
           The style function makes a pressed button slightly see-through as feedback. */}
       <Pressable
@@ -65,8 +68,8 @@ export default function DetailScreen({ route }: Props) {
         style={({ pressed }) => [styles.button, pressed && styles.pressed]}
         onPress={() => toggleSaved(podcast)}
       >
-        <Ionicons name={saved ? 'bookmark' : 'bookmark-outline'} size={20} color="white" />
-        <Text style={styles.buttonText}>{saved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}</Text>
+        <Ionicons name={isPodcastSaved ? 'bookmark' : 'bookmark-outline'} size={20} color="white" />
+        <Text style={styles.buttonText}>{isPodcastSaved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}</Text>
       </Pressable>
     </ScrollView>
   );

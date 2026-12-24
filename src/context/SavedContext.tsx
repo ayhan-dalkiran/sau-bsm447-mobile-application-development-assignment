@@ -8,7 +8,7 @@ import type { Podcast } from '../navigation/types';
 const STORAGE_KEY = 'saved-podcasts';
 
 type SavedContextValue = {
-  saved: Podcast[];
+  saved: (Podcast & {savedAt: string | undefined})[];
   isSaved(id: number): boolean;
   toggleSaved(podcast: Podcast): void;
 };
@@ -18,7 +18,7 @@ const SavedContext = createContext<SavedContextValue | null>(null);
 
 // Holds the saved list for the whole app, so every screen sees the same data
 export function SavedProvider({ children }: { children: ReactNode }) {
-  const [saved, setSaved] = useState<Podcast[]>([]);
+  const [saved, setSaved] = useState<(Podcast & {savedAt: string | undefined})[]>([]);
 
   // Empty dependency array: load the stored list only once, when the app starts
   useEffect(() => {
@@ -44,7 +44,7 @@ export function SavedProvider({ children }: { children: ReactNode }) {
     // Remove it if already saved, otherwise add it to the end
     const next = isSaved(podcast.collectionId)
       ? saved.filter((p) => p.collectionId !== podcast.collectionId)
-      : [...saved, podcast];
+      : [...saved, {...podcast, savedAt: new Date().toISOString()}];
     setSaved(next);
     // Written here, not in a useEffect watching saved, so the empty initial []
     // can never overwrite the stored list before loading finishes.
