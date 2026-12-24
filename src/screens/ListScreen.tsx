@@ -71,8 +71,8 @@ export default function ListScreen({ navigation }: Props) {
   if (error) {
     return (
       <View style={styles.center}>
-        <Text>{error}</Text>
-        <Button title="Tekrar dene" onPress={loadPodcasts} />
+        <Text>Hata: {error}</Text>
+        <Button title="Tekrar yükle" onPress={loadPodcasts} />
       </View>
     );
   }

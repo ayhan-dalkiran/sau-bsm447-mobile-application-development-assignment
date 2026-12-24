@@ -5,6 +5,8 @@ export const PODCASTS_URL =
 
 // Downloads the podcast list from the iTunes Search API
 export async function fetchPodcasts(): Promise<Podcast[]> {
+  throw new Error("Sentetik Hata");
+
   const response = await fetch(PODCASTS_URL);
   // fetch only rejects on network errors, so check the HTTP status ourselves
   if (!response.ok) {
