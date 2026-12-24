@@ -62,11 +62,12 @@ export default function DetailScreen({ route }: Props) {
       {/* The icon and text follow the saved state, so they switch right after a press */}
       <Pressable
         accessibilityRole="button"
-        style={({ pressed }) => [styles.button, pressed && styles.pressed]}
+        style={({ pressed }) => [styles.button, saved && {backgroundColor: "#00EE00"}, pressed && styles.pressed]}
         onPress={() => toggleSaved(podcast)}
       >
         <Ionicons name={saved ? 'bookmark' : 'bookmark-outline'} size={20} color="white" />
-        <Text style={styles.buttonText}>{saved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}</Text>
+        <Text style={styles.buttonText}>{saved ? 'Kaydedildi' : 'Kaydet'}</Text>
+        { saved ? <Ionicons name="checkmark" size={20} color="white" /> : undefined}
       </Pressable>
     </ScrollView>
   );
