@@ -145,7 +145,7 @@ export default function ListScreen({ navigation }: Props) {
         // slice() returns a new array with the first visibleCount items; filtered stays whole
         data={filtered.slice(0, visibleCount)}
         keyExtractor={(item) => String(item.collectionId)}
-        renderItem={({ item }) => (
+        renderItem={({ item, index }) => (
           <Pressable
             style={styles.row}
             onPress={() => navigation.navigate('Detay', { podcast: item })}
@@ -156,7 +156,7 @@ export default function ListScreen({ navigation }: Props) {
               <View style={[styles.artwork, styles.placeholder]} />
             )}
             <View style={styles.texts}>
-              <Text style={styles.title}>{item.collectionName}</Text>
+              <Text style={styles.title}>{index + 1}. {item.collectionName}</Text>
               <Text style={styles.artist}>{item.artistName}</Text>
             </View>
           </Pressable>
